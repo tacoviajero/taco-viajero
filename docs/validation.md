@@ -4,7 +4,7 @@ Esta guía define comprobaciones futuras; no representa una batería ejecutada n
 
 ## Elegir alcance y cierre
 
-Aplicar la [política global de esfuerzo y validación](https://github.com/tacoviajero/engineering-standards/blob/HEAD/policies/effort-validation.md), consultada el 19 de noviembre de 2026, y las reglas operativas resumidas en [AGENTS.md](../AGENTS.md). Esta guía adapta la selección de evidencia a las funcionalidades existentes.
+Aplicar la [política global de esfuerzo y validación](https://github.com/tacoviajero/engineering-standards/blob/69af354257cb64e60aa82482d3b9b6cc9a331eb2/policies/effort-validation.md), la [política responsive](https://github.com/tacoviajero/engineering-standards/blob/69af354257cb64e60aa82482d3b9b6cc9a331eb2/policies/ui-responsive.md) y las reglas operativas de [AGENTS.md](../AGENTS.md). Esta guía adapta la selección de evidencia a las funcionalidades existentes.
 
 Antes de actuar, definir brevemente componente o comportamiento, nivel de riesgo, comprobaciones necesarias y condición de cierre. Clasificar por impacto:
 
@@ -16,7 +16,7 @@ Antes de actuar, definir brevemente componente o comportamiento, nivel de riesgo
 
 Un cambio pequeño puede ser de riesgo alto. Compartir un archivo tampoco impone por sí solo una revisión total: identificar sus consumidores y el impacto real. Respetar cualquier comprobación obligatoria del repositorio o CI vigente; actualmente no se ha identificado una suite definida para este sitio.
 
-Empezar por la comprobación específica y ampliar por dependencias, fallos o incertidumbre concreta. Reutilizar resultados disponibles y verificables cuando código, dependencias y condiciones relevantes sean equivalentes y no exista obligación de repetirlos. Documentar versión, alcance y resultado al transferir evidencia entre chats.
+Empezar por la comprobación específica y ampliar por dependencias, fallos o incertidumbre concreta. Reutilizar resultados disponibles y verificables cuando código, dependencias y condiciones relevantes sean equivalentes y no exista obligación de repetirlos. Documentar versión, alcance y resultado al transferir evidencia entre chats. Evitar suites completas, builds y comprobaciones redundantes por rutina. Validar funcionalmente contratos, navegación, eventos e interacciones cuando cambien sus flujos. La aceptación visual corresponde al propietario o responsable designado cuando proceda.
 
 Si falla una comprobación, determinar su relación con los cambios y repetir sólo lo invalidado por la corrección focalizada. Tras dos intentos fallidos de corregir el mismo problema, detenerse y presentar diagnóstico. Registrar problemas ajenos al alcance. Terminar cuando se cumplan los criterios y comprobaciones necesarias, no haya fallos relacionados que impidan completar la tarea y se documenten las limitaciones. Una ampliación sustancial o decisión funcional no autorizada requiere decisión del propietario.
 
@@ -31,7 +31,7 @@ Si falla una comprobación, determinar su relación con los cambios y repetir s�
 | Formulario | Casos inválidos, preparación del correo y destino de retorno por idioma | Si cambia el manejador común, cubrir contacto y cotización en ES/EN |
 | Publicación autorizada | Archivos públicos afectados, recursos servidos y versión de caché | Si hay rutas o reglas de servidor, comprobar respuestas reales del hosting |
 
-Una revisión amplia puede corresponder a cambios de estilos globales, estructura de navegación, rutas, lógica compartida o publicación general cuando sus dependencias o fallos lo justifiquen. Cubrir entonces landing, artículo, CV, proyectos, Beep Beep, contacto, HomeTours360 y demo según el impacto identificado. No ejecutar suites completas por defecto ni introducir dependencias para estas comprobaciones.
+Una revisión amplia puede corresponder a cambios de estilos globales, estructura de navegación, rutas, lógica compartida o publicación general cuando sus dependencias o fallos lo justifiquen. Cubrir entonces landing, artículo, CV, proyectos, Beep Beep, contacto, HomeTours360 y demo según el impacto identificado. No introducir dependencias para estas comprobaciones. Respetar los límites de autonomía de AGENTS.md y las políticas globales. Tras dos intentos fallidos de corrección del mismo problema, detenerse y comunicar el diagnóstico.
 
 ## Comprobaciones aplicables
 
@@ -45,7 +45,7 @@ Registrar los defectos preexistentes por separado; los fragmentos ausentes inven
 
 ### Responsive, header y teclado
 
-Para cambios visuales, revisar anchos representativos como 390px, 768px y 1440px. Si se cambia el breakpoint principal, incluir 900px y 901px; si se cambia el ajuste pequeño, incluir 620px y 621px. Revisar también alturas desktop reducidas cuando cambien hero o tarjeta de contacto.
+Para cambios visuales, elegir los formatos pertinentes de [PROJECT.md](../PROJECT.md), según impacto y criterios de aceptación. Las dimensiones orientan el diseño y la aceptación y su revisión completa requiere justificación. Si se cambia el breakpoint principal, incluir 900px y 901px; si se cambia el ajuste pequeño, incluir 620px y 621px. Revisar también alturas desktop reducidas cuando cambien hero o tarjeta de contacto.
 
 Comprobar desbordamiento, legibilidad, orden de contenido, tamaño de miniaturas y botones, títulos y CTA dentro del viewport previsto. Verificar glass inicial y transición a blanco al desplazar. En móvil/tablet comprobar hamburguesa, apertura, cierre, enlaces, `aria-expanded`, Escape y foco; verificar teclado y foco visible en el flujo afectado. Revisar movimiento reducido si cambia desplazamiento o animación. Si se investiga un problema de iOS, probar allí o declarar esa limitación.
 
@@ -74,10 +74,10 @@ node --check js/main.js
 node --check dev-server.mjs
 ```
 
-Son validaciones sintácticas, no pruebas de navegador. Para revisión visual o funcional usar el servidor `node dev-server.mjs`, reutilizando uno existente de esta carpeta. No hay comandos npm de build/lint/test definidos.
+Son validaciones sintácticas. Para revisión visual o funcional usar el servidor `node dev-server.mjs`, reutilizando uno existente de esta carpeta. Priorizar ejecución programática y Playwright headless para comprobaciones automatizadas de navegador. Limpiar archivos, procesos, servidores, puertos y demás recursos temporales creados por la validación tanto en éxito como en fallo. Preservar sesiones, aplicaciones y recursos ajenos. No hay comandos npm de build/lint/test definidos.
 
-Para trabajo documental bastan lectura, contraste de referencias y revisión del diff. `git diff` sólo muestra documentos seguidos; comprobar también existencia y seguimiento con `git ls-files -- AGENTS.md PROJECT.md docs/validation.md`. Las reglas de `.gitignore` excluyen documentación por defecto, pero estos tres archivos se incorporan explícitamente a Git por autorización del propietario. Coordinar la inclusión de otros documentos con el responsable de Git.
+Para trabajo exclusivamente documental bastan el contraste de fuentes, referencias, enlaces y diff. `git diff` sólo muestra documentos seguidos; comprobar también existencia y seguimiento con `git ls-files -- AGENTS.md PROJECT.md docs/validation.md docs/DECISIONS.md docs/BACKLOG.md`. Las reglas de `.gitignore` excluyen documentación por defecto. Incorporar selectivamente los documentos autorizados y coordinar su inclusión con VERSIONADO.
 
 ## Registro al cerrar
 
-Informar archivos modificados, comprobaciones efectivamente realizadas, resultado y cobertura (páginas, idiomas, tamaños y entorno), pendientes descubiertos y límites. Separar revisión estática, sintaxis, interacción en navegador y hosting. Un informe histórico, un HTTP 200 o un chequeo sintáctico aislado no acreditan toda la experiencia.
+Informar archivos modificados, comprobaciones efectivamente realizadas, resultado y cobertura (páginas, idiomas, tamaños y entorno), pendientes descubiertos y límites. Separar revisión estática, sintaxis, interacción en navegador y hosting. Un informe histórico, un HTTP 200 o un chequeo sintáctico aislado no acreditan toda la experiencia. Emitir un único informe en el chat de origen conforme a AGENTS.md; el propietario lo traslada a GESTIÓN.
