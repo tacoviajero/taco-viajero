@@ -4,15 +4,44 @@
 
 Sitio estático bilingüe de Taco Viajero: HTML, CSS y JavaScript nativo. Node.js se usa para el servidor de desarrollo. Existe repositorio Git con remoto `https://github.com/tacoviajero/taco-viajero.git`. No hay `package.json` ni comandos npm de compilación o pruebas definidos.
 
-- `PROJECT.md`: mapa operativo del código actual, rutas, publicación y pendientes conocidos.
+- [PROJECT.md](PROJECT.md): mapa operativo del código, rutas, publicación y contexto.
 - `docs/validation.md`: comprobaciones proporcionales y límites de la evidencia.
+- [docs/DECISIONS.md](docs/DECISIONS.md): registro canónico de decisiones.
+- [docs/BACKLOG.md](docs/BACKLOG.md): seguimiento operativo único de pendientes.
+- [Engineering Standards 1.3.3](https://github.com/tacoviajero/engineering-standards/commit/69af354257cb64e60aa82482d3b9b6cc9a331eb2): referencia global de la propuesta de adopción.
+- Políticas globales [de gobernanza](https://github.com/tacoviajero/engineering-standards/blob/69af354257cb64e60aa82482d3b9b6cc9a331eb2/policies/project-governance.md), [de esfuerzo y validación](https://github.com/tacoviajero/engineering-standards/blob/69af354257cb64e60aa82482d3b9b6cc9a331eb2/policies/effort-validation.md) y [de interfaces responsive](https://github.com/tacoviajero/engineering-standards/blob/69af354257cb64e60aa82482d3b9b6cc9a331eb2/policies/ui-responsive.md).
 - `PRODUCT.md`: propósito, público, restricciones de contenido y marca.
 - `DESIGN.md`: sistema visual y tokens; contrastar con el CSS vigente antes de modificar estilos.
 - `manifest.md`: arquitectura, servicios y decisiones de contenido.
 - `PORTAFOLIO_PROYECTOS_DIGITALES.md`: información de proyectos reales.
 - `session-notes.md` y `AUDIT.md`: antecedentes históricos. Algunas decisiones difieren entre documentos; comprobar el código vigente y la instrucción actual del usuario antes de restaurar comportamientos antiguos. Una auditoría histórica describe su cobertura y fecha, no acredita el estado actual.
 
-Leer únicamente las fuentes relevantes para la tarea. Mantener esta guía breve y enlazar la documentación existente.
+Al iniciar una tarea o recibir un handoff, consultar las fuentes vigentes aplicables e identificar su referencia. Reutilizar evidencia verificable y evitar lecturas redundantes. Mantener esta guía breve y enlazar la documentación existente.
+
+## Coordinación y autorizaciones
+
+| Rol | Plataforma | Proyecto | Chat |
+| --- | --- | --- | --- |
+| GESTIÓN | ChatGPT | Website Tacoviajero | Gestión sitio web Tacoviajero |
+| EJECUCIÓN | Codex | Tacoviajero | EJECUCIÓN |
+| VERSIONADO | Codex | Tacoviajero | VERSIONADO |
+| DESPLIEGUE | Codex | Tacoviajero | DESPLIEGUE |
+
+- GESTIÓN analiza, diseña soluciones y modificaciones documentales, define criterios de aceptación, revisa evidencia y prepara handoffs. Accede a GitHub exclusivamente en lectura mediante su conector directo. No crea ramas, commits ni PR, ni modifica o integra archivos.
+- EJECUCIÓN implementa localmente cambios funcionales aprobados y realiza las validaciones pertinentes. No rediseña ni amplía unilateralmente el alcance.
+- VERSIONADO materializa propuestas documentales aprobadas y realiza operaciones Git autorizadas. No reconstruye propuestas ni modifica funcionalidades.
+- DESPLIEGUE realiza exclusivamente entregas autorizadas, verifica el entorno de destino y comunica el resultado.
+- El propietario define prioridades, alcance y autorizaciones, y realiza o delega la aceptación correspondiente.
+
+La propuesta, implementación, publicación de rama, integración, incremento comercial, etiquetado y despliegue requieren autorizaciones independientes. Preservar cambios ajenos y limitar cada intervención a su alcance autorizado.
+
+Cada chat operativo entrega un único informe en el chat de origen. El propietario lo traslada manualmente a GESTIÓN. No localizar otros chats ni enviarles informes.
+
+## Herramientas
+
+GESTIÓN usa Instant cuando esté disponible y conectores directos autorizados. Tiene prohibido usar Codex Cloud, ChatGPT Work, agentes remotos y entornos de ejecución para consultar o modificar repositorios.
+
+En Codex, priorizar terminal, código, APIs y herramientas programáticas. Usar Playwright headless por defecto para comprobaciones automatizadas de navegador. Reservar sesiones gráficas aisladas para necesidades justificadas. El control del escritorio, ratón, teclado y ventanas externas requiere autorización expresa y específica.
 
 ## Estructura y ejecución
 
@@ -55,7 +84,7 @@ Mantener secretos, credenciales, datos privados y archivos internos fuera de los
 
 El servidor de desarrollo sirve archivos desde la carpeta de ejecución y sólo debe utilizarse localmente. Para publicar, seleccionar los archivos públicos indicados abajo. No convertir toda la raíz del proyecto en contenido público.
 
-Informar problemas descubiertos fuera del alcance antes de corregirlos. Preservar cambios ajenos. Commit, push y despliegue corresponden a una autorización expresa; respetar la coordinación con el chat de control de versiones. La política actual de `.gitignore` excluye documentación de raíz y `docs/`: señalarlo cuando se solicite versionar estos documentos, sin modificar esa política incidentalmente.
+Informar problemas descubiertos fuera del alcance sin corregirlos. Preservar cambios ajenos. Commit, push, integración y despliegue requieren sus autorizaciones correspondientes. La política de `.gitignore` excluye documentación de raíz y `docs/`. Incorporar selectivamente los documentos autorizados al seguimiento de Git, conservando esa política.
 
 Mantener coherentes las redirecciones de `hospitality-management` a `hometours360` en `dev-server.mjs` y `.htaccess` cuando se modifiquen esas rutas. Comprobar el comportamiento de Apache en el hosting para acreditar su funcionamiento en producción.
 
@@ -68,16 +97,16 @@ Mantener coherentes las redirecciones de `hospitality-management` a `hometours36
 
 ## Verificación proporcional
 
-Aplicar la [política global de esfuerzo y validación](https://github.com/tacoviajero/engineering-standards/blob/HEAD/policies/effort-validation.md), consultada el 19 de noviembre de 2026. La estrategia específica del sitio está en [docs/validation.md](docs/validation.md); conservar allí los procedimientos detallados y consultar la fuente global vigente al normalizar estas reglas.
+Aplicar las políticas globales referenciadas y la estrategia específica de [docs/validation.md](docs/validation.md).
 
 - Antes de actuar, identificar brevemente componente, nivel de riesgo (1 bajo, 2 moderado, 3 alto), comprobaciones necesarias y condición de cierre. El riesgo depende del impacto, no del tamaño del diff.
 - Empezar por la comprobación más específica; ampliar sólo por evidencia o dependencia técnica concreta. Administrar tiempo, tokens y recursos; respetar comprobaciones obligatorias del repositorio o CI que existan, proponiendo por separado cualquier cambio de esa obligación.
 - Reutilizar evidencia disponible y verificable sólo si código, dependencias y condiciones relevantes siguen siendo equivalentes y no hay obligación de repetirla. Una afirmación de otro chat sin evidencia no basta.
-- Ante un fallo, diagnosticar su relación con el cambio, corregir dentro del alcance y repetir sólo las comprobaciones invalidadas. Después de dos intentos fallidos sobre el mismo problema, detenerse y presentar el diagnóstico antes de continuar.
+- Ante un fallo, diagnosticar su relación con el cambio y repetir sólo las comprobaciones invalidadas por una corrección autorizada. Después de dos intentos fallidos de corregir el mismo problema, detenerse y presentar el diagnóstico antes de continuar.
 - Completar operaciones rutinarias autorizadas; solicitar decisión cuando se necesite ampliar sustancialmente el alcance, incorporar dependencias importantes o cambiar arquitectura. Registrar y reportar problemas ajenos a la tarea.
 - Terminar al cumplir aceptación y comprobaciones necesarias, sin fallos relacionados que impidan cerrar y con limitaciones documentadas. Detenerse también ante decisiones funcionales no autorizadas, límite de reintentos o una verificación necesaria bloqueada que requiera decisión del propietario.
 
-Al cerrar, comunicar cambios, comprobaciones y resultados, aspectos sin verificar y su motivo, y bloqueos. Distinguir revisión estática, sintaxis, navegador y hosting. Los resultados históricos de `AUDIT.md` no sustituyen evidencia actual verificable.
+Al cerrar, comunicar cambios, comprobaciones y resultados, aspectos sin verificar y su motivo, y bloqueos en el informe único. Distinguir revisión estática, sintaxis, navegador y hosting. Los resultados históricos de `AUDIT.md` no sustituyen evidencia actual verificable.
 
 ## Publicación
 
